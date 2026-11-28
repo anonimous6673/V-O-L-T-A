@@ -1,0 +1,368 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public professional and client profile on SKILLUP (strictly without PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "location": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "roleMode": { "type": "string", "enum": ["PROVIDER", "CLIENT", "BOTH"] },
+        "skills": { "type": "array" },
+        "categories": { "type": "array" },
+        "verified": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "planTier": { "type": "string", "enum": ["FREE", "PRO", "PREMIUM"] },
+        "skillScore": { "type": "integer" },
+        "skillLevel": { "type": "string", "enum": ["INICIANTE", "BRONZE", "PRATA", "OURO", "DIAMANTE"] },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "completedOrdersCount": { "type": "integer" },
+        "onTimeRate": { "type": "number" },
+        "completionRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "fullName", "username", "roleMode", "verified", "suspended",
+        "planTier", "skillScore", "skillLevel", "ratingAvg", "ratingCount",
+        "completedOrdersCount", "createdAt", "updatedAt"
+      ]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Private PII and notification preferences isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "notifyOrders": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyReviews": { "type": "boolean" },
+        "acceptedLgpd": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "email", "notifyOrders", "notifyMessages",
+        "notifyReviews", "acceptedLgpd", "createdAt", "updatedAt"
+      ]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Portfolio project showcase belonging to a professional.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "externalUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "categoryId", "createdAt", "updatedAt"]
+    },
+    "ServiceListing": {
+      "title": "ServiceListing",
+      "description": "Marketplace service published by a provider.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string" },
+        "providerName": { "type": "string" },
+        "providerUsername": { "type": "string" },
+        "providerPhotoUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "coverImageUri": { "type": "string" },
+        "galleryUris": { "type": "array" },
+        "priceBrl": { "type": "number" },
+        "billingType": { "type": "string", "enum": ["FIXED", "HOURLY", "PACKAGE"] },
+        "deliveryDays": { "type": "integer" },
+        "additionalInfo": { "type": "string" },
+        "tags": { "type": "array" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "REMOVED"] },
+        "featured": { "type": "boolean" },
+        "viewCount": { "type": "integer" },
+        "orderCount": { "type": "integer" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "providerId", "providerName", "providerUsername", "title", "description",
+        "categoryId", "priceBrl", "billingType", "deliveryDays", "status",
+        "featured", "viewCount", "orderCount", "ratingAvg", "ratingCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Saved favorite service for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "priceBrl": { "type": "number" },
+        "providerName": { "type": "string" },
+        "coverImageUri": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "serviceId", "serviceTitle", "categoryId",
+        "priceBrl", "providerName", "createdAt"
+      ]
+    },
+    "ServiceOrder": {
+      "title": "ServiceOrder",
+      "description": "Hiring order connecting a client and a provider.",
+      "type": "object",
+      "properties": {
+        "serviceId": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "providerId": { "type": "string" },
+        "providerName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "requirements": { "type": "string" },
+        "desiredDeadlineDays": { "type": "integer" },
+        "agreedPriceBrl": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "ACCEPTED", "IN_PROGRESS", "AWAITING_APPROVAL", "COMPLETED", "REJECTED", "CANCELLED"]
+        },
+        "deliveryNote": { "type": "string" },
+        "reviewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "serviceId", "serviceTitle", "categoryId", "clientId", "clientName",
+        "providerId", "providerName", "participantIds", "requirements",
+        "desiredDeadlineDays", "agreedPriceBrl", "status", "reviewed",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "OrderHistoryEntry": {
+      "title": "OrderHistoryEntry",
+      "description": "Audit trail entry for an order status change.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "fromStatus": { "type": "string" },
+        "toStatus": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "actorId", "actorName", "participantIds", "fromStatus", "toStatus", "note", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "1-on-1 conversation thread between two users.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "unreadBy": { "type": "array" },
+        "serviceId": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "participantNames", "lastMessage", "lastSenderId", "unreadBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "text": { "type": "string" },
+        "attachmentUri": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderName", "participantIds", "text", "createdAt"]
+    },
+    "ServiceReview": {
+      "title": "ServiceReview",
+      "description": "Verified review submitted by a client after order completion.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "providerId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "qualityRating": { "type": "integer" },
+        "communicationRating": { "type": "integer" },
+        "punctualityRating": { "type": "integer" },
+        "overallRating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "reported": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId", "serviceId", "providerId", "clientId", "clientName",
+        "qualityRating", "communicationRating", "punctualityRating",
+        "overallRating", "comment", "reported", "createdAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification delivered to a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["NEW_ORDER", "ORDER_ACCEPTED", "ORDER_REJECTED", "NEW_MESSAGE", "ORDER_COMPLETED", "NEW_REVIEW", "SYSTEM"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "body", "read", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Safety report filed by a user for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["USER", "SERVICE", "MESSAGE", "REVIEW"] },
+        "targetId": { "type": "string" },
+        "category": { "type": "string", "enum": ["SPAM", "FRAUD", "HARASSMENT", "INAPPROPRIATE", "OTHER"] },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "RESOLVED", "DISMISSED"] },
+        "resolutionNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "category", "description", "status", "createdAt", "updatedAt"]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "User plan subscription status and pending payment integration tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planTier": { "type": "string", "enum": ["FREE", "PRO", "PREMIUM"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING_PAYMENT_CONFIG", "CANCELLED"] },
+        "priceBrl": { "type": "number" },
+        "paymentProvider": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planTier", "status", "priceBrl", "paymentProvider", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable administrative action log.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Platform configuration flags controlled by administrators.",
+      "type": "object",
+      "properties": {
+        "publicConfig": { "type": "boolean" },
+        "paymentGatewayConfigured": { "type": "boolean" },
+        "paymentProviderName": { "type": "string" },
+        "featuredServicesEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["publicConfig", "paymentGatewayConfigured", "paymentProviderName", "featuredServicesEnabled", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public professional profiles"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Private PII and user settings"
+    },
+    "/users/{userId}/portfolio/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "User portfolio showcase items"
+    },
+    "/users/{userId}/favorites/{serviceId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "User saved favorite services"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User notifications"
+    },
+    "/users/{userId}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "User plan subscription records"
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceListing" },
+      "description": "Published marketplace services"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/ServiceOrder" },
+      "description": "Service hiring orders"
+    },
+    "/orders/{orderId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/OrderHistoryEntry" },
+      "description": "Order status change history"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "1-on-1 user conversations"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a conversation"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ServiceReview" },
+      "description": "Verified order reviews"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "User moderation reports"
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Admin audit trail"
+    },
+    "/platform_config/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Global platform configuration"
+    }
+  }
+}
